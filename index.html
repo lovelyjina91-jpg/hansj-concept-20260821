@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>한승주 기본개념 확인 — 수동태 · 최상급 · 독해</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #eef3f2; color: #2B3A3D; min-height: 100vh; display: flex; justify-content: center; padding: 18px 12px 60px; }
+  .wrap { width: 100%; max-width: 560px; }
+  .card { background: #fff; border-radius: 16px; padding: 24px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+  h1 { font-size: 1.26rem; color: #235E64; margin-bottom: 6px; line-height:1.45; }
+  .sub { font-size: 0.88rem; color: #6B7B7E; margin-bottom: 16px; line-height: 1.65; }
+  .brand { display:flex; align-items:center; justify-content:center; gap:7px; font-size: 0.84rem; color: #235E64; font-weight:bold; margin-top: 14px; }
+  .brand .mk { display:inline-flex; align-items:center; justify-content:center; width:23px; height:23px; border-radius:7px; background:#2F7C83; color:#fff; font-size:0.82rem; font-weight:bold; }
+  .brand-top { display:flex; align-items:center; gap:8px; font-size:0.86rem; color:#235E64; font-weight:bold; margin-bottom:14px; }
+  .brand-top .mk { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:8px; background:#2F7C83; color:#fff; font-size:0.9rem; font-weight:bold; }
+  input[type=text] { width: 100%; padding: 13px; font-size: 1.05rem; border: 1.5px solid #DBE4E5; border-radius: 10px; font-family: inherit; }
+  input[type=text]:focus { outline: none; border-color: #2F7C83; }
+  .btn { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 1.03rem; font-weight: bold; color: #fff; background: #2F7C83; border: none; border-radius: 10px; cursor: pointer; font-family: inherit; }
+  .btn:disabled { background: #bcc8c6; cursor: default; }
+  .btn.ghost { background: #fff; color: #235E64; border: 1.5px solid #b9d3cd; }
+  .sec-btn { display:block; width:100%; text-align:left; padding: 15px 16px; margin-bottom: 10px; background:#f5f9f8; border:1.5px solid #DBE4E5; border-radius:12px; cursor:pointer; font-family:inherit; font-size:1rem; color:#2B3A3D; }
+  .sec-btn .t { font-weight: bold; color:#235E64; display:block; margin-bottom:3px; }
+  .sec-btn .d { font-size:0.83rem; color:#6B7B7E; }
+  .sec-btn.done { background:#E6F1F1; border-color:#a9d3c9; }
+  .progress { font-size: 0.83rem; color: #6B7B7E; margin-bottom: 10px; display:flex; justify-content:space-between; }
+  .bar { height: 5px; background:#e2eae8; border-radius:3px; margin-bottom:14px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:#2F7C83; width:0; transition: width .25s; }
+  .qtext { font-size: 1.06rem; line-height: 1.7; margin-bottom: 14px; font-weight: bold; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 9px; font-size: 1rem; line-height:1.55; background: #f6f9f8; border: 1.5px solid #DBE4E5; border-radius: 10px; cursor: pointer; font-family: inherit; color:#2B3A3D; }
+  .choice:active { background: #E6F1F1; }
+  .num { color: #235E64; font-weight: bold; margin-right: 6px; }
+  .passage { background:#fffdf7; border:1.5px solid #ecdfc0; border-left:5px solid #d9b866; border-radius:10px; padding:14px 15px; font-size:0.97rem; line-height:1.85; margin-bottom:14px; }
+  .passage .ptitle { display:block; font-weight:bold; color:#8a6a20; font-size:0.86rem; margin-bottom:8px; }
+  .concept { border-left: 5px solid #2F7C83; background:#f2faf7; border-radius: 10px; padding: 16px 16px; line-height:1.8; font-size:0.97rem; }
+  .concept h3 { color:#235E64; font-size:1.05rem; margin-bottom:8px; line-height:1.5; }
+  .concept .ex { background:#fff; border:1px dashed #b9dfd4; border-radius:8px; padding:10px 12px; margin-top:9px; font-size:0.94rem; }
+  .concept .fix { background:#fffdf5; border:1px solid #f0dfb0; border-radius:8px; padding:10px 12px; margin-top:9px; font-size:0.94rem; }
+  .concept .warn { background:#fdf6f5; border:1px solid #eec8c2; border-radius:8px; padding:10px 12px; margin-top:9px; font-size:0.94rem; }
+  .concept .tip { background:#f4f7fd; border:1px solid #c9d8ef; border-radius:8px; padding:10px 12px; margin-top:9px; font-size:0.94rem; }
+  .concept b { color:#235E64; }
+  .concept .warn b { color:#c0392b; }
+  .score-big { font-size: 2.1rem; font-weight: bold; color: #235E64; text-align: center; margin: 8px 0 2px; }
+  .exp { background: #f6f9f8; border-left: 4px solid #2F7C83; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.93rem; line-height: 1.7; }
+  .exp.wrong { border-left-color: #c0392b; background:#fdf5f4; }
+  .exp b { color: #235E64; }
+  .exp.wrong .hd { color: #c0392b; }
+  .exp .hd { font-weight:bold; display:block; margin-bottom:5px; color:#235E64; }
+  .hint { font-size:0.86rem; color:#6B7B7E; margin-bottom:10px; background:#f6f9f8; border-radius:8px; padding:8px 11px; line-height:1.6; }
+  .hidden { display: none; }
+  .note { font-size:0.87rem; color:#6B7B7E; line-height:1.65; margin-top:10px; }
+  .kbox { background:#fffdf5; border:1.5px solid #f0dfb0; border-radius:10px; padding:13px 14px; font-size:0.92rem; line-height:1.7; margin-top:12px; }
+  .ord-slot { min-height: 58px; background:#f2faf7; border:2px dashed #a9d3c9; border-radius:10px; padding:9px 10px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:7px; align-items:flex-start; }
+  .ord-slot .ph { color:#9aa8a6; font-size:0.88rem; padding:7px 3px; }
+  .ord-pool { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .tile { padding:10px 14px; font-size:1rem; background:#fff; border:1.5px solid #b9d3cd; border-radius:9px; cursor:pointer; font-family:inherit; color:#2B3A3D; }
+  .tile.placed { background:#2F7C83; color:#fff; border-color:#2F7C83; }
+  .ord-btns { display:flex; gap:9px; }
+  .ord-btns .btn { margin-top:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card" id="start-card">
+    <p class="brand-top"><span class="mk">영</span> 영핏 지나티처</p>
+    <h1>기본개념 확인 📘<br>수동태 · 최상급 · 독해</h1>
+    <p class="sub">이번엔 <b>기초 개념을 탄탄하게</b> 다지는 시간이에요.<br>교재에서 헷갈렸던 자리를 <b>개념 카드 10장</b>으로 먼저 정리하고,<br>바로 이어서 <b>확인 문제 20개</b>를 풀어요.<br>3개 영역이라 나눠 풀어도 괜찮아요 🙂<br><br>이름을 입력하면 시작할 수 있어요.</p>
+    <input type="text" id="name-input" placeholder="이름을 입력하세요" maxlength="20" autocomplete="off">
+    <button class="btn" id="start-btn" disabled>시작하기</button>
+    <p class="brand"><span class="mk">영</span> 영핏 지나티처</p>
+  </div>
+
+  <div class="card hidden" id="menu-card">
+    <p class="brand-top"><span class="mk">영</span> 영핏 지나티처</p>
+    <h1 id="hello"></h1>
+    <p class="sub">영역을 골라 순서대로 풀어보세요. 한 영역씩 나눠 풀어도 괜찮아요!</p>
+    <div id="sec-list"></div>
+    <p class="note">각 영역을 끝내면 <b>[결과 복사]</b> 버튼으로 결과를 지나티처에게 카톡으로 보내주세요 🙂</p>
+  </div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="progress"><span id="sec-name"></span><span id="progress"></span></div>
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div id="body-area"></div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <h1 id="result-title">수고했어요! 🎉</h1>
+    <div class="score-big" id="score-line"></div>
+    <p class="sub" style="text-align:center" id="score-sub"></p>
+    <div class="kbox">📮 아래 <b>[결과 복사]</b> 버튼을 누른 뒤, 카톡에 붙여넣어 지나티처에게 꼭 보내주세요!</div>
+    <button class="btn" id="kakao-btn">결과 복사하기</button>
+    <button class="btn ghost" id="back-btn">영역 목록으로 돌아가기</button>
+    <div style="margin-top:22px">
+      <p class="sub" style="margin-bottom:10px">📝 전체 해설 — 틀린 문제는 꼭 읽어보기!</p>
+      <div id="explanations"></div>
+    </div>
+    <p class="brand"><span class="mk">영</span> 영핏 지나티처</p>
+  </div>
+
+</div>
+
+<script>
+"use strict";
+var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
+async function engfitSubmit(r) {
+  var body = JSON.stringify(r);
+  try {
+    var res = await fetch(ENGFIT_SUBMIT_URL, { method: "POST", body: body });
+    var j = await res.json();
+    return j.ok === true;
+  } catch (e) {
+    try { await fetch(ENGFIT_SUBMIT_URL, { method: "POST", mode: "no-cors", body: body }); return true; }
+    catch (e2) { return false; }
+  }
+}
+var _sentKeys = {};
+function quietSubmit(r) {
+  if (_sentKeys[r.quizId]) return;
+  _sentKeys[r.quizId] = true;
+  try { engfitSubmit(r); } catch (e) {}
+}
+
+/* ══════ 문제 데이터 ══════ */
+
+var SECTIONS = [
+{
+  id: "s1",
+  title: "1영역 · 수동태 (be동사 + p.p.)",
+  desc: "개념 카드 4장 + 확인 문제 8개",
+  quizId: "concept-hsj-0821-p1",
+  items: [
+
+  { t:"card", h:"<h3>📘 개념 카드 ① — 수동태는 <u>be동사 + p.p.</u></h3>문장에는 두 가지 방향이 있어요.<div class='ex'><b>능동태</b> — 주어가 직접 <b>한다</b><br>&nbsp;&nbsp;The Chinese <b>invented</b> coins. (중국인들이 동전을 발명했다)<br><br><b>수동태</b> — 주어가 <b>당한다 / 되다</b><br>&nbsp;&nbsp;Coins <b>were invented</b> by the Chinese. (동전이 발명되었다)</div><b>수동태 공식은 딱 하나예요.</b><div class='fix'>✅ <b>be동사 + 과거분사(p.p.)</b> + (by 행위자)<br><br>are <b>spoken</b> (말해진다) · are <b>helped</b> (도움받는다)<br>were <b>found</b> (발견되었다) · was <b>heard</b> (들렸다)</div><b>교재에 나온 문장들로 확인해요.</b><div class='ex'>Hundreds of languages <b>are spoken</b> in India.<br>&nbsp;&nbsp;→ 수백 개의 언어가 인도에서 <b>말해진다</b><br>Many poor children <b>are helped</b> by UNICEF.<br>&nbsp;&nbsp;→ 많은 가난한 아이들이 유니세프에 의해 <b>도움을 받는다</b></div><div class='tip'>💡 가장 흔한 실수 두 가지<br>① be동사를 빠뜨림 → <b>Languages spoken in India.</b> ✕<br>② p.p. 대신 동사원형·-ing → <b>are speak / are speaking</b> ✕<br>👉 <b>be동사와 p.p.는 항상 짝꿍!</b> 하나라도 빠지면 수동태가 아니에요 😊</div>" },
+
+  { t:"mc", q:"빈칸에 알맞은 것은?<br>Hundreds of languages ______ in India.<br>(수백 개의 언어가 인도에서 말해진다.)",
+    choices:["are spoken","are speaking","speak","are speak"], answer:"are spoken",
+    exp:"정답은 <b>are spoken</b>이에요. 언어는 스스로 말하는 게 아니라 사람들에 의해 <b>말해지는</b> 것이죠? 그래서 수동태 <b>be동사 + p.p.</b>를 씁니다.<br>speak - spoke - <b>spoken</b> (불규칙 변화예요!)<br><br>are speaking(진행형)은 '말하고 있는 중', are speak는 형태 자체가 없는 말이에요 🙂" },
+
+  { t:"mc", q:"다음 중 수동태가 <b>바르게</b> 쓰인 문장은?",
+    choices:["Many poor children are helped by UNICEF.","Many poor children are help by UNICEF.","Many poor children are helping by UNICEF.","Many poor children help by UNICEF."], answer:"Many poor children are helped by UNICEF.",
+    exp:"정답은 <b>Many poor children are helped by UNICEF.</b>예요.<br>be동사(are) + p.p.(helped) 짝이 완성되어 있죠 👍<br><br>· are <b>help</b> ✕ — 동사원형이라 p.p.가 아니에요<br>· are <b>helping</b> ✕ — '돕고 있는 중'이라 뜻이 반대가 돼요<br>· <b>help</b> by UNICEF ✕ — be동사가 통째로 빠졌어요" },
+
+  { t:"card", h:"<h3>📘 개념 카드 ② — 시제와 수일치는 <u>be동사</u>가 담당해요</h3>수동태에서 시제와 단수·복수를 나타내는 건 <b>be동사 하나</b>예요. p.p.는 절대 변하지 않아요.<div class='fix'>✅ <b>현재</b> 수동태 — am / is / are + p.p.<br>&nbsp;&nbsp;The market <b>is held</b> every Sunday. (매주 일요일에 열린다)<br><br>✅ <b>과거</b> 수동태 — was / were + p.p.<br>&nbsp;&nbsp;My glasses <b>were found</b> in the restroom. (발견되었다)</div><b>주어가 단수인지 복수인지 꼭 확인!</b><div class='ex'>A loud sound <b>was</b> heard outside. — sound 단수 → was<br>My glasses <b>were</b> found in the restroom. — glasses 복수 → were<br>Many problems <b>were</b> solved by technology. — problems 복수 → were</div><div class='warn'>⚠️ glasses, shoes, pants처럼 <b>-s로 끝나는 짝 명사</b>는 복수예요!<br>❌ My glasses <b>was</b> found.<br>✅ My glasses <b>were</b> found.</div><div class='tip'>💡 순서를 이렇게 잡으면 실수가 확 줄어요.<br>① 주어가 <b>단수/복수</b>? → ② <b>현재/과거</b>? → ③ be동사 결정 → ④ 뒤에 p.p. 붙이기 😊</div>" },
+
+  { t:"mc", q:"빈칸에 알맞은 것은?<br>My glasses ______ in the restroom.<br>(내 안경은 화장실에서 발견되었다.)",
+    choices:["were found","was found","were find","found"], answer:"were found",
+    exp:"정답은 <b>were found</b>예요.<br>① glasses는 <b>복수</b> → was가 아니라 <b>were</b><br>② '발견되었다'니까 p.p. → find - found - <b>found</b><br><br>were <b>find</b> ✕ (동사원형은 p.p.가 아니에요) / 그냥 found만 쓰면 '내 안경이 무언가를 찾았다'는 이상한 뜻이 돼요 😅" },
+
+  { t:"mc", q:"밑줄 친 부분이 <b>어법상 틀린</b> 문장은?",
+    choices:["A loud sound were heard outside.","A loud sound was heard outside.","The market is held every Sunday.","Many problems were solved by technology."], answer:"A loud sound were heard outside.",
+    exp:"<b>A loud sound were heard outside.</b>가 틀렸어요.<br>주어 <b>a loud sound</b>는 <b>단수</b>(a가 붙어 있죠?)라서 were가 아니라 <b>was</b>를 써야 해요.<br>✅ A loud sound <b>was</b> heard outside.<br><br>나머지는 모두 맞아요. market(단수)→is, problems(복수)→were 😊" },
+
+  { t:"card", h:"<h3>📘 개념 카드 ③ — 능동태를 수동태로 바꾸는 <u>3단계</u></h3>교재의 대표 문장으로 순서를 익혀요.<div class='ex'><b>능동:</b> A 15-year-old girl <b>wrote</b> this story.<br><b>수동:</b> This story <b>was written</b> by a 15-year-old girl.</div><b>바꾸는 순서는 언제나 똑같아요.</b><div class='fix'>① <b>목적어</b>를 맨 앞 주어 자리로<br>&nbsp;&nbsp;&nbsp;this story → This story<br>② <b>동사</b>를 be동사 + p.p.로 (시제는 그대로!)<br>&nbsp;&nbsp;&nbsp;wrote(과거) → <b>was written</b>(과거 수동)<br>③ 원래 <b>주어</b>는 <b>by</b> 뒤로<br>&nbsp;&nbsp;&nbsp;a 15-year-old girl → by a 15-year-old girl</div><div class='warn'>⚠️ 여기서 제일 많이 틀리는 자리<br>❌ This story was <b>wrote</b> by ~ — wrote는 <b>과거형</b>이지 p.p.가 아니에요!<br>✅ This story was <b>written</b> by ~<br><br>❌ This story <b>is</b> written by ~ — 원래 문장이 과거(wrote)였으니 <b>was</b>여야 해요.<br>❌ This story was written <b>a 15-year-old girl</b> — <b>by</b>가 빠졌어요.</div><div class='tip'>💡 시제는 능동태 문장에서 <b>그대로 가져온다</b>고 기억하세요.<br>현재 → is/are + p.p. · 과거 → was/were + p.p. 😊</div>" },
+
+  { t:"mc", q:"다음 문장을 수동태로 바르게 바꾼 것은?<br><b>A 15-year-old girl wrote this story.</b>",
+    choices:["This story was written by a 15-year-old girl.","This story was wrote by a 15-year-old girl.","This story is written by a 15-year-old girl.","This story was written a 15-year-old girl."], answer:"This story was written by a 15-year-old girl.",
+    exp:"정답은 <b>This story was written by a 15-year-old girl.</b>이에요.<br>① 목적어 this story를 앞으로 ② wrote(과거) → <b>was written</b> ③ 원래 주어 앞에 <b>by</b><br><br>· was <b>wrote</b> ✕ — write - wrote - <b>written</b>, p.p.는 written!<br>· <b>is</b> written ✕ — 원래가 과거니까 was<br>· written <b>a 15-year-old girl</b> ✕ — by가 빠졌어요" },
+
+  { t:"ord", q:"우리말에 맞게 문장을 만드세요.<br>👉 <b>동전은 약 4,000년 전에 중국인들에 의해 발명되었다.</b>",
+    tiles:["Coins","were","invented","by","the","Chinese","about","4,000","years","ago."], answer:"Coins were invented by the Chinese about 4,000 years ago.",
+    exp:"<b>Coins were invented by the Chinese about 4,000 years ago.</b><br>① 주어 Coins는 <b>복수</b> → were ② '발명되었다' → <b>invented</b>(p.p.) ③ 행위자 앞에 <b>by</b><br>ago가 있으니 시제는 <b>과거</b>! 그래서 are가 아니라 were예요 🪙" },
+
+  { t:"card", h:"<h3>📘 개념 카드 ④ — 불규칙 p.p.와 <u>by 생략</u></h3>수동태의 진짜 관문은 <b>과거분사(p.p.) 외우기</b>예요.<div class='fix'>✅ 규칙형 (그냥 -ed)<br>&nbsp;&nbsp;use - used - <b>used</b> · love - loved - <b>loved</b> · call - called - <b>called</b> · help - helped - <b>helped</b><br><br>✅ 불규칙형 (꼭 외우기!)<br>&nbsp;&nbsp;write - wrote - <b>written</b> · speak - spoke - <b>spoken</b><br>&nbsp;&nbsp;build - built - <b>built</b> · find - found - <b>found</b><br>&nbsp;&nbsp;hear - heard - <b>heard</b> · buy - bought - <b>bought</b><br>&nbsp;&nbsp;tell - told - <b>told</b> · sell - sold - <b>sold</b></div><b>by + 행위자는 없어도 돼요.</b><div class='ex'>누가 했는지 <b>모르거나</b>, <b>말할 필요가 없을 때</b>는 by를 생략해요.<br><br>This church <b>was built</b> in the late 1800s.<br>&nbsp;&nbsp;→ 누가 지었는지 몰라도 되니까 by 없음<br>The market <b>is held</b> every Sunday.<br>&nbsp;&nbsp;→ 여는 사람이 뻔하니까 by 없음</div><div class='tip'>💡 반대로 <b>by가 중요한 경우</b>도 있어요.<br>Coins were invented <b>by the Chinese</b>. — 누가 했는지가 핵심 정보일 때는 꼭 써 줘요 😊</div>" },
+
+  { t:"mc", q:"빈칸에 알맞은 것은?<br>This church ______ in the late 1800s.<br>(이 교회는 1800년대 후반에 지어졌다.)",
+    choices:["was built","was build","was building","built"], answer:"was built",
+    exp:"정답은 <b>was built</b>예요. build - built - <b>built</b> (과거형과 p.p.가 똑같아요!)<br>교회는 스스로 짓지 못하고 <b>지어지는</b> 것이니 수동태 was + built 👷<br><br>· was <b>build</b> ✕ — 동사원형이에요<br>· was <b>building</b> ✕ — '짓고 있는 중'이라 뜻이 반대<br>· 누가 지었는지 몰라도 되니까 <b>by는 생략</b>했어요" },
+
+  { t:"mc", q:"다음 중 &lt;동사 - 과거형 - 과거분사&gt;가 <b>잘못</b> 짝지어진 것은?",
+    choices:["tell - told - telled","write - wrote - written","buy - bought - bought","speak - spoke - spoken"], answer:"tell - told - telled",
+    exp:"<b>tell - told - telled</b>가 틀렸어요. 바른 변화는 <b>tell - told - told</b>예요!<br>불규칙 동사는 -ed를 붙이지 않아요. (telled ✕)<br><br>수동태에서 자주 나오는 짝이니 함께 외워요 👉<br>tell → be <b>told</b> (듣게 되다) / love → be <b>loved</b> / use → be <b>used</b> / call → be <b>called</b>" }
+
+  ]
+},
+{
+  id: "s2",
+  title: "2영역 · 최상급 (the + -est / the most ~)",
+  desc: "개념 카드 4장 + 확인 문제 8개",
+  quizId: "concept-hsj-0821-p2",
+  items: [
+
+  { t:"card", h:"<h3>📘 개념 카드 ⑤ — 최상급은 <u>the</u>와 함께 다녀요</h3>셋 이상 중에서 '<b>가장 ~한</b>'이라고 말할 때 쓰는 게 최상급이에요.<div class='fix'>✅ <b>짧은 단어</b>(1~2음절) → 단어 뒤에 <b>-est</b><br>&nbsp;&nbsp;old → the <b>oldest</b> · tall → the <b>tallest</b> · short → the <b>shortest</b> · young → the <b>youngest</b><br><br>✅ <b>긴 단어</b>(3음절 이상, -ous / -ful / -ing / -ant 등) → 앞에 <b>most</b><br>&nbsp;&nbsp;popular → the <b>most popular</b> · important → the <b>most important</b> · beautiful → the <b>most beautiful</b></div><b>교재에서 헷갈렸던 자리를 볼까요?</b><div class='warn'>❌ Jordan is the <b>older</b> player in his soccer team.<br>✅ Jordan is the <b>oldest</b> player in his soccer team.<br>&nbsp;&nbsp;→ older는 <b>둘</b>을 비교하는 비교급! 팀 전체에서 가장 나이 많은 거니까 최상급 oldest<br><br>❌ What is the <b>much popular</b> sport in Japan?<br>✅ What is the <b>most popular</b> sport in Japan?<br>&nbsp;&nbsp;→ '가장'은 much가 아니라 <b>most</b>예요</div><div class='tip'>💡 최상급 앞의 <b>the</b>를 빠뜨리지 마세요!<br>Health is <b>the</b> most important thing in life. ✅<br>the가 붙는 이유는 '가장 ~한 것'은 세상에 하나뿐이라서예요 😊</div>" },
+
+  { t:"mc", q:"빈칸에 알맞은 것은?<br>Jordan is the ______ player in his soccer team.<br>(Jordan은 그의 축구팀에서 가장 나이가 많은 선수다.)",
+    choices:["oldest","older","most old","old"], answer:"oldest",
+    exp:"정답은 <b>oldest</b>예요. 팀 <b>전체</b>(셋 이상) 중에서 가장 나이가 많다는 뜻이니 최상급!<br><br>· <b>older</b> ✕ — 둘을 비교할 때 쓰는 비교급이에요 (A is older than B)<br>· <b>most old</b> ✕ — old는 짧은 단어라 most를 붙이지 않고 -est를 붙여요<br>· the가 이미 앞에 있으니 최상급 자리라는 힌트도 되죠 👍" },
+
+  { t:"mc", q:"빈칸에 알맞은 것은?<br>What is the ______ sport in Japan?<br>(일본에서 가장 인기 있는 스포츠는 무엇인가요?)",
+    choices:["most popular","much popular","popularest","more popular"], answer:"most popular",
+    exp:"정답은 <b>most popular</b>예요. popular는 <b>3음절</b>짜리 긴 단어라 -est를 붙이지 않고 앞에 <b>most</b>를 써요.<br><br>· <b>much popular</b> ✕ — much는 '많이'라는 뜻이지 '가장'이 아니에요<br>· <b>popularest</b> ✕ — 긴 단어에는 -est를 붙이지 않아요<br>· <b>more popular</b> ✕ — 둘을 비교하는 비교급이에요 🇯🇵" },
+
+  { t:"card", h:"<h3>📘 개념 카드 ⑥ — 최상급 <u>철자 규칙</u> 3가지</h3>-est를 붙일 때 철자가 살짝 바뀌는 단어들이 있어요.<div class='fix'>✅ ① <b>자음 + y</b>로 끝나면 → y를 <b>i</b>로 바꾸고 -est<br>&nbsp;&nbsp;funny → funn<b>i</b>est · easy → eas<b>i</b>est · happy → happ<b>i</b>est<br>&nbsp;&nbsp;(funnyest ✕)<br><br>✅ ② <b>단모음 + 단자음</b>으로 끝나면 → 자음을 <b>하나 더</b> 쓰고 -est<br>&nbsp;&nbsp;hot → ho<b>tt</b>est · big → bi<b>gg</b>est · sad → sa<b>dd</b>est<br>&nbsp;&nbsp;(hotest ✕)<br><br>✅ ③ <b>-e</b>로 끝나면 → <b>-st</b>만 붙이기<br>&nbsp;&nbsp;nice → nice<b>st</b> · large → large<b>st</b> · wise → wise<b>st</b></div><div class='warn'>⚠️ 짧은 단어에는 <b>most를 쓰지 않아요!</b><br>❌ Kristine is the <b>most nice</b> of all my friends.<br>✅ Kristine is the <b>nicest</b> of all my friends.<br><br>❌ Who is the <b>most young</b> of the three?<br>✅ Who is the <b>youngest</b> of the three?</div><div class='tip'>💡 판단 기준은 간단해요.<br><b>1~2음절 짧은 단어</b>면 -est, <b>3음절 이상 긴 단어</b>면 most.<br>nice(1음절), young(1음절), hot(1음절) — 전부 -est 쪽이에요 😊</div>" },
+
+  { t:"mc", q:"밑줄 친 부분을 <b>바르게</b> 고친 것은?<br>This riddle is the <u>funnyest</u> in the book.",
+    choices:["funniest","funnyest","most funny","funnyiest"], answer:"funniest",
+    exp:"정답은 <b>funniest</b>예요.<br>funny는 <b>자음(n) + y</b>로 끝나죠? 이럴 땐 <b>y를 i로 바꾸고 -est</b>를 붙여요.<br>funny → funn + <b>i</b> + est = <b>funniest</b> 😄<br><br>· <b>most funny</b> ✕ — funny는 2음절 짧은 단어라 most를 쓰지 않아요<br>같은 규칙: easy → easiest, happy → happiest" },
+
+  { t:"mc", q:"다음 중 최상급이 <b>바르게</b> 쓰인 문장은?",
+    choices:["Which country is the hottest in Asia?","Kristine is the most nice of all my friends.","Who is the most young of the three?","This riddle is the funnyest in the book."], answer:"Which country is the hottest in Asia?",
+    exp:"정답은 <b>Which country is the hottest in Asia?</b>예요.<br>hot은 <b>단모음(o) + 단자음(t)</b>이라 t를 하나 더 쓰고 -est → <b>hottest</b> 🔥 (hotest ✕)<br><br>· most nice ✕ → <b>nicest</b> (-e로 끝나면 -st만)<br>· most young ✕ → <b>youngest</b><br>· funnyest ✕ → <b>funniest</b>" },
+
+  { t:"card", h:"<h3>📘 개념 카드 ⑦ — 범위를 말할 땐 <u>in</u>과 <u>of</u>를 구분해요</h3>'~<b>중에서</b> 가장'이라고 할 때 쓰는 전치사가 두 가지예요.<div class='fix'>✅ <b>in</b> + <b>장소·단체</b> (하나의 덩어리)<br>&nbsp;&nbsp;in Asia · in our school · in his soccer team · in our class · in the book · in life<br><br>✅ <b>of</b> + <b>복수명사·숫자</b> (여럿을 늘어놓은 것)<br>&nbsp;&nbsp;of the three · of all my friends · of the four seasons · of them all</div><b>교재에서 아깝게 놓친 자리예요.</b><div class='warn'>❌ She is the shortest <b>of</b> our school.<br>✅ She is the shortest <b>in</b> our school.<br>&nbsp;&nbsp;→ our school은 <b>장소</b>니까 in!<br><br>❌ I like spring best <b>in</b> the four seasons.<br>✅ I like spring best <b>of</b> the four seasons.<br>&nbsp;&nbsp;→ the four seasons는 <b>숫자 + 복수명사</b>니까 of!</div><div class='tip'>💡 구별하는 방법 한 줄 정리<br>뒤에 오는 말이 <b>숫자나 복수(-s)</b>면 <b>of</b>, <b>장소나 모임 이름</b>이면 <b>in</b> 😊<br>of the three ↔ in our school — 이 두 개만 확실히 잡아 두세요!</div>" },
+
+  { t:"mc", q:"빈칸에 알맞은 것은?<br>She is the shortest ______ our school.<br>(그녀는 우리 학교에서 키가 가장 작다.)",
+    choices:["in","of","at","for"], answer:"in",
+    exp:"정답은 <b>in</b>이에요. our school은 <b>장소·단체</b>라서 in을 씁니다.<br>✅ She is the shortest <b>in</b> our school.<br><br>of는 <b>of the three</b>, <b>of all my friends</b>처럼 숫자나 복수명사 앞에 써요.<br>같은 방식: the tallest <b>in</b> his class / the hottest <b>in</b> Asia 🏫" },
+
+  { t:"mc", q:"빈칸에 알맞은 말이 <b>순서대로</b> 짝지어진 것은?<br>① Susie is the heaviest ______ the three.<br>② Which country is the hottest ______ Asia?",
+    choices:["of - in","in - of","of - of","in - in"], answer:"of - in",
+    exp:"정답은 <b>of - in</b>이에요.<br>① the three는 <b>숫자 + 복수</b> → <b>of</b> the three<br>② Asia는 <b>장소</b> → <b>in</b> Asia<br><br>교재의 'I like spring best <b>of</b> the four seasons'도 the four seasons가 숫자+복수라서 of를 쓴 거예요. 같은 원리랍니다 🙂" },
+
+  { t:"card", h:"<h3>📘 개념 카드 ⑧ — <u>부사</u>의 최상급과 <u>불규칙</u> 최상급</h3><b>동사를 꾸미는 부사</b>도 최상급을 만들 수 있어요.<div class='fix'>✅ <b>-ly로 끝나는 부사</b>는 거의 다 앞에 <b>most</b><br>&nbsp;&nbsp;quickly → <b>most quickly</b> (quicklest ✕)<br>&nbsp;&nbsp;carefully → <b>most carefully</b><br>&nbsp;&nbsp;slowly → <b>most slowly</b> · easily → <b>most easily</b></div><b>교재에서 헷갈렸던 자리예요.</b><div class='warn'>❌ He always solves difficult problems <b>quicklest</b> in our class.<br>✅ He always solves difficult problems <b>most quickly</b> in our class.<br>&nbsp;&nbsp;→ solves(동사)를 꾸미니까 <b>부사</b>! 그리고 -ly 부사는 most를 붙여요.</div><b>꼭 외워야 할 불규칙 최상급</b><div class='ex'>good / well → <b>best</b><br>bad / badly → <b>worst</b><br>many / much → <b>most</b><br>little → <b>least</b><br><br>👉 She sings <b>best</b> in our class. (가장 잘 노래한다)</div><div class='tip'>💡 형용사 자리인지 부사 자리인지 먼저 확인!<br>· 명사를 꾸미면 <b>형용사</b> — the smartest <b>student</b><br>· 동사를 꾸미면 <b>부사</b> — solves problems <b>most quickly</b> 😊</div>" },
+
+  { t:"mc", q:"빈칸에 알맞은 것은?<br>He always solves difficult problems ______ in our class.<br>(그는 우리 반에서 어려운 문제를 가장 빨리 푼다.)",
+    choices:["most quickly","quicklest","more quickly","most quick"], answer:"most quickly",
+    exp:"정답은 <b>most quickly</b>예요.<br>solves(동사)를 꾸미니까 <b>부사</b> quickly를 쓰고, -ly 부사는 최상급을 만들 때 앞에 <b>most</b>를 붙여요.<br><br>· <b>quicklest</b> ✕ — -ly 부사에 -est를 붙이는 형태는 없어요<br>· <b>more quickly</b> ✕ — 둘을 비교하는 비교급<br>· <b>most quick</b> ✕ — quick은 형용사라 동사를 꾸밀 수 없어요 ⚡" },
+
+  { t:"ord", q:"우리말에 맞게 문장을 만드세요.<br>👉 <b>나의 아버지는 회사에서 가장 조심스럽게 운전하신다.</b>",
+    tiles:["My","father","drives","most","carefully","in","his","company."], answer:"My father drives most carefully in his company.",
+    exp:"<b>My father drives most carefully in his company.</b><br>① drives(동사)를 꾸미니까 부사 <b>carefully</b> ② -ly 부사라서 앞에 <b>most</b> ③ his company는 <b>장소</b>라서 <b>in</b> 🚗<br>careful(형용사)을 쓰면 안 돼요 — 꾸미는 대상이 명사가 아니라 동사니까요!" }
+
+  ]
+},
+{
+  id: "s3",
+  title: "3영역 · 독해 (내용 확인 · 주제 찾기)",
+  desc: "개념 카드 2장 + 확인 문제 4개",
+  quizId: "concept-hsj-0821-p3",
+  items: [
+
+  { t:"card", h:"<h3>📘 개념 카드 ⑨ — 내용 일치 문제는 <u>근거 문장</u>을 찾는 게임</h3>내용 일치·불일치 문제는 '느낌'으로 고르면 안 돼요. <b>보기 하나마다 본문에서 근거 문장을 찾는 것</b>이 정답률을 올리는 방법이에요.<div class='fix'>✅ 푸는 순서<br>① 보기 ①번을 읽는다 → ② 본문에서 그 내용이 있는 <b>줄을 찾는다</b> → ③ 같으면 O, 다르면 X 표시 → ④ ②③④⑤도 똑같이</div><div class='warn'>⚠️ 특히 조심할 함정 3가지<br>① <b>숫자·연도</b> — 1939년 등장 ≠ 2005년 영화<br>② <b>있다 / 없다 바꿔치기</b> — with no magic power(마법의 힘이 <b>없다</b>)를 '있다'로 바꿔 놓기<br>③ <b>본문에 아예 없는 내용</b> — 그럴듯해 보여도 근거 문장이 없으면 답이 아니에요</div><div class='tip'>💡 '<b>일치하지 않는</b> 것'인지 '<b>일치하는</b> 것'인지 문제부터 동그라미 치고 시작하세요.<br>다 맞게 읽어 놓고 반대로 고르는 실수가 정말 많아요 😊</div>" },
+
+  { t:"mc", passage:"Batman first appeared in comic books in 1939. He has been popular ever since. In the 2005 movie Batman Begins, he was still popular. Batman is a true superhero, like Superman and Spiderman. However, Batman is also different: He is known as the &ldquo;Dark Knight.&rdquo; His parents were killed when he was six years old. So he grew up without his parents&rsquo; love. Also, Batman is just a human with no magic power. For that reason, people have felt close to Batman.",
+    q:"윗글의 내용과 <b>일치하지 않는</b> 것은?",
+    choices:["배트맨은 마법의 힘을 가지고 있다.","배트맨은 1939년에 만화책에 처음 등장했다.","배트맨의 부모는 그가 여섯 살 때 목숨을 잃었다.","사람들은 배트맨에게 친근함을 느껴 왔다."], answer:"배트맨은 마법의 힘을 가지고 있다.",
+    exp:"정답은 <b>배트맨은 마법의 힘을 가지고 있다</b>예요.<br>본문 근거 👉 <b>Batman is just a human with no magic power.</b><br>with <b>no</b> magic power = 마법의 힘이 <b>없는</b> — 그냥 인간이라는 뜻이죠. 정반대예요!<br><br>나머지 근거도 확인해요.<br>· first appeared in comic books <b>in 1939</b><br>· His parents were killed when he was <b>six years old</b><br>· people <b>have felt close to</b> Batman 🦇" },
+
+  { t:"mc", passage:"Batman first appeared in comic books in 1939. He has been popular ever since. In the 2005 movie Batman Begins, he was still popular. Batman is a true superhero, like Superman and Spiderman. However, Batman is also different: He is known as the &ldquo;Dark Knight.&rdquo; His parents were killed when he was six years old. So he grew up without his parents&rsquo; love. Also, Batman is just a human with no magic power. For that reason, people have felt close to Batman.",
+    q:"윗글에서 사람들이 배트맨에게 친근함을 느끼는 <b>이유</b>로 알맞은 것은?",
+    choices:["마법의 힘이 없는 평범한 인간이기 때문에","부모의 사랑을 듬뿍 받고 자랐기 때문에","슈퍼맨보다 힘이 더 세기 때문에","2005년 영화에서 처음 등장했기 때문에"], answer:"마법의 힘이 없는 평범한 인간이기 때문에",
+    exp:"정답은 <b>마법의 힘이 없는 평범한 인간이기 때문에</b>예요.<br>본문 근거 👉 Batman is just a human with no magic power. <b>For that reason</b>, people have felt close to Batman.<br><br>💡 <b>For that reason</b>(그런 이유로) 같은 말이 나오면 <b>바로 앞 문장</b>이 이유예요! so, therefore, that&rsquo;s why도 똑같이 앞뒤를 이어 주는 신호랍니다.<br>· 부모의 사랑 ✕ — 오히려 <b>without</b> his parents&rsquo; love(사랑 없이 자랐다)라고 나와요 🙂" },
+
+  { t:"card", h:"<h3>📘 개념 카드 ⑩ — 주제·제목은 <u>반복되는 말</u> + <u>주장 문장</u></h3>주제나 제목을 묻는 문제는 글 전체를 <b>한 문장으로 요약</b>하는 문제예요.<div class='fix'>✅ 두 곳만 보면 답이 보여요<br>① 글에서 <b>계속 반복되는 핵심어</b> (예: rain forest, trees, save)<br>② 글쓴이의 <b>주장 문장</b> — 보통 <b>마지막</b>에 있어요<br>&nbsp;&nbsp;&nbsp;Experts say that ~ / We should ~ / Everyone has to ~</div><div class='warn'>⚠️ 답이 아닌 보기의 두 가지 얼굴<br>① <b>너무 좁은 보기</b> — 글의 한 부분만 말하는 것<br>&nbsp;&nbsp;(예: 아마존에 다양한 동식물이 산다 → 맞는 말이지만 <b>일부</b>일 뿐)<br>② <b>너무 넓거나 엉뚱한 보기</b> — 글에 근거가 없는 것<br>&nbsp;&nbsp;(예: 정글에 들어가지 마라 → 그런 말은 나오지 않았어요)</div><div class='tip'>💡 '맞는 말인가?'가 아니라 '<b>글 전체를 담고 있나?</b>'로 판단하세요.<br>승주가 자주 걸리는 함정이 바로 <b>내용은 맞지만 범위가 좁은 보기</b>랍니다 😊</div>" },
+
+  { t:"mc", passage:"The Amazon rain forest is disappearing. An area the size of two football fields is destroyed every second. If this goes on, the jungle may disappear in 40 years. Many kinds of animals and plants live in the Amazon. People in the area have used the trees but did not destroy the forest. Now people from other places are cutting and burning many trees. They cut the trees for paper, furniture, and land. A lot of animals and plants are losing their homes. Experts say that we should save the jungle. Everyone has to do something.",
+    q:"윗글의 제목으로 가장 알맞은 것은?",
+    choices:["Save the Rain Forest!","Don&rsquo;t Go into the Jungle!","Use Trees for Paper!","Animals and Plants in the Amazon"], answer:"Save the Rain Forest!",
+    exp:"정답은 <b>Save the Rain Forest!</b>예요.<br>마지막 두 문장이 결정적인 힌트예요 👉 <b>Experts say that we should save the jungle. Everyone has to do something.</b> — 글쓴이가 하고 싶은 말이 '지키자!'죠.<br><br>· Don&rsquo;t Go into the Jungle ✕ — 본문에 없는 내용<br>· Use Trees for Paper ✕ — 오히려 문제로 지적된 부분이에요<br>· Animals and Plants in the Amazon ✕ — 맞는 말이지만 글의 <b>일부</b>만 담고 있어요 🌳" },
+
+  { t:"mc", passage:"The Amazon rain forest is disappearing. An area the size of two football fields is destroyed every second. If this goes on, the jungle may disappear in 40 years. Many kinds of animals and plants live in the Amazon. People in the area have used the trees but did not destroy the forest. Now people from other places are cutting and burning many trees. They cut the trees for paper, furniture, and land. A lot of animals and plants are losing their homes. Experts say that we should save the jungle. Everyone has to do something.",
+    q:"윗글의 내용과 <b>일치하는</b> 것은?",
+    choices:["다른 지역에서 온 사람들이 많은 나무를 베고 태우고 있다.","아마존은 이미 40년 전에 사라졌다.","그 지역 주민들이 숲을 파괴한 주된 원인이다.","전문가들은 정글을 그대로 두는 것이 낫다고 말한다."], answer:"다른 지역에서 온 사람들이 많은 나무를 베고 태우고 있다.",
+    exp:"정답은 <b>다른 지역에서 온 사람들이 많은 나무를 베고 태우고 있다</b>예요.<br>본문 근거 👉 <b>Now people from other places are cutting and burning many trees.</b><br><br>· 40년 전에 사라졌다 ✕ — <b>may disappear in 40 years</b>, 앞으로 40년 <b>후</b>의 걱정이에요<br>· 그 지역 주민이 원인 ✕ — People in the area <b>did not destroy</b> the forest<br>· 그대로 두는 게 낫다 ✕ — Experts say that we <b>should save</b> the jungle 🌏" }
+
+  ]
+}
+];
+
+/* ══════ 진행 로직 ══════ */
+var STORE_KEY = "engfit-hansj-0821";
+var studentName = "";
+var doneMap = {};
+var curSec = null, curIdx = 0, correctCount = 0, wrongNumbers = [], answersLog = [], startTime = 0, qNo = 0;
+var locked = false;
+
+function $(id){ return document.getElementById(id); }
+function show(id){ $(id).classList.remove("hidden"); }
+function hide(id){ $(id).classList.add("hidden"); }
+
+function loadStore(){
+  try { var s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    if (s && s.name) { studentName = s.name; doneMap = s.done || {}; return true; }
+  } catch(e){}
+  return false;
+}
+function saveStore(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ name: studentName, done: doneMap })); } catch(e){}
+}
+
+var nameInput = $("name-input"), startBtn = $("start-btn");
+nameInput.addEventListener("input", function(){ startBtn.disabled = nameInput.value.trim().length === 0; });
+nameInput.addEventListener("keydown", function(e){ if (e.key === "Enter" && !startBtn.disabled) startBtn.click(); });
+startBtn.addEventListener("click", function(){
+  studentName = nameInput.value.trim();
+  if (!studentName) return;
+  saveStore();
+  hide("start-card"); showMenu();
+});
+
+function showMenu(){
+  hide("quiz-card"); hide("result-card"); show("menu-card");
+  $("hello").textContent = studentName + "님, 반가워요! 🌱";
+  var box = $("sec-list"); box.innerHTML = "";
+  SECTIONS.forEach(function(sec){
+    var b = document.createElement("button");
+    var d = doneMap[sec.id];
+    b.className = "sec-btn" + (d ? " done" : "");
+    b.innerHTML = '<span class="t">' + sec.title + (d ? " ✅ " + d.score + "/" + d.total : "") + '</span><span class="d">' + sec.desc + '</span>';
+    b.addEventListener("click", function(){ startSection(sec); });
+    box.appendChild(b);
+  });
+}
+
+function startSection(sec){
+  curSec = sec; curIdx = 0; correctCount = 0; wrongNumbers = []; answersLog = []; qNo = 0;
+  startTime = Date.now(); locked = false;
+  hide("menu-card"); hide("result-card"); show("quiz-card");
+  $("sec-name").innerHTML = sec.title;
+  renderItem();
+  window.scrollTo(0,0);
+}
+
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+var CIRCLED = ["①","②","③","④","⑤"];
+
+function renderItem(){
+  var it = curSec.items[curIdx];
+  var total = curSec.items.length;
+  $("progress").textContent = (curIdx+1) + " / " + total;
+  $("bar-fill").style.width = Math.round((curIdx)/total*100) + "%";
+  var area = $("body-area"); area.innerHTML = "";
+
+  if (it.t === "card"){
+    var c = document.createElement("div"); c.className = "concept"; c.innerHTML = it.h; area.appendChild(c);
+    var nb = document.createElement("button"); nb.className = "btn"; nb.id = "next-btn"; nb.textContent = "이해했어요! 문제 풀러 가기 →";
+    nb.addEventListener("click", function(){ curIdx++; renderItem(); window.scrollTo(0,0); });
+    area.appendChild(nb);
+    return;
+  }
+  qNo++;
+
+  if (it.passage){
+    var pg = document.createElement("div"); pg.className = "passage"; pg.id = "passage";
+    pg.innerHTML = '<span class="ptitle">📖 다음 글을 읽고 물음에 답하시오.</span>' + it.passage;
+    area.appendChild(pg);
+  }
+
+  var qt = document.createElement("div"); qt.className = "qtext";
+  qt.innerHTML = "Q" + qNo + ". " + it.q;
+  area.appendChild(qt);
+
+  if (it.t === "mc"){
+    var shown = shuffle(it.choices);
+    var box = document.createElement("div"); box.id = "choices";
+    shown.forEach(function(c,i){
+      var b = document.createElement("button"); b.className = "choice";
+      b.innerHTML = '<span class="num">' + CIRCLED[i] + '</span>' + c;
+      b.addEventListener("click", function(){ pick(it, c); });
+      box.appendChild(b);
+    });
+    area.appendChild(box);
+    window._shown = shown;
+    return;
+  }
+
+  if (it.t === "ord"){
+    var h2 = document.createElement("div"); h2.className = "hint";
+    h2.innerHTML = "💬 낱말을 <b>순서대로 눌러</b> 문장을 완성하세요.<br>잘못 눌렀으면 <b>위 칸의 낱말을 다시 누르면</b> 빠져요.";
+    area.appendChild(h2);
+    var slot = document.createElement("div"); slot.className = "ord-slot"; slot.id = "ord-slot"; area.appendChild(slot);
+    var pool = document.createElement("div"); pool.className = "ord-pool"; pool.id = "ord-pool"; area.appendChild(pool);
+    var tiles = shuffle(it.tiles);
+    var picked = [];
+    function redraw(){
+      slot.innerHTML = ""; pool.innerHTML = "";
+      if (picked.length === 0){
+        var ph = document.createElement("span"); ph.className = "ph";
+        ph.textContent = "여기에 낱말이 순서대로 들어가요";
+        slot.appendChild(ph);
+      }
+      picked.forEach(function(idx, pos){
+        var b = document.createElement("button"); b.className = "tile placed"; b.textContent = tiles[idx];
+        b.addEventListener("click", function(){ picked.splice(pos,1); redraw(); });
+        slot.appendChild(b);
+      });
+      tiles.forEach(function(tx, idx){
+        if (picked.indexOf(idx) >= 0) return;
+        var b = document.createElement("button"); b.className = "tile"; b.textContent = tx;
+        b.addEventListener("click", function(){ picked.push(idx); redraw(); });
+        pool.appendChild(b);
+      });
+    }
+    redraw();
+    var row = document.createElement("div"); row.className = "ord-btns";
+    var rb = document.createElement("button"); rb.className = "btn ghost"; rb.id = "ord-reset"; rb.textContent = "다시 하기";
+    rb.addEventListener("click", function(){ picked = []; redraw(); });
+    var ck = document.createElement("button"); ck.className = "btn"; ck.id = "ord-check"; ck.textContent = "확인";
+    ck.addEventListener("click", function(){
+      pick(it, picked.map(function(i){ return tiles[i]; }).join(" "));
+    });
+    row.appendChild(rb); row.appendChild(ck);
+    area.appendChild(row);
+    return;
+  }
+}
+
+function norm(s){
+  return String(s||"").toLowerCase().replace(/[‘’'’]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+}
+function strip(s){ return String(s||"").replace(/<[^>]*>/g,""); }
+
+function pick(it, chosen){
+  if (locked) return; locked = true;
+  var ok;
+  if (it.t === "mc") ok = (chosen === it.answer);
+  else ok = (norm(chosen) === norm(it.answer));
+  if (ok) correctCount++; else wrongNumbers.push(qNo);
+  answersLog.push({ no: qNo, ok: ok, chosen: (strip(chosen) || "(무응답)"), answer: strip(it.answer), exp: it.exp, q: it.q });
+  setTimeout(function(){
+    locked = false; curIdx++;
+    if (curIdx < curSec.items.length) renderItem(); else showResult();
+  }, 250);
+}
+
+document.addEventListener("keydown", function(e){
+  if ($("quiz-card").classList.contains("hidden")) return;
+  var it = curSec && curSec.items[curIdx];
+  if (!it) return;
+  if (it.t === "card" && (e.key === "Enter" || e.key === " ")) { var nb = $("next-btn"); if (nb) nb.click(); return; }
+  if (it.t !== "mc") return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 5 && window._shown && window._shown[n-1]) pick(it, window._shown[n-1]);
+});
+
+function showResult(){
+  hide("quiz-card"); show("result-card");
+  var totalQ = qNo;
+  $("bar-fill").style.width = "100%";
+  $("result-title").innerHTML = curSec.title + " 완료! 🎉";
+  $("score-line").textContent = correctCount + " / " + totalQ;
+  var pct = Math.round(correctCount/totalQ*100);
+  var msg = pct >= 90 ? "정말 잘했어요! 개념이 탄탄해요 👏" : pct >= 70 ? "잘하고 있어요! 틀린 부분만 해설로 채우면 완벽해요 💪" : "해설을 천천히 읽으면 다음엔 훨씬 쉬워져요. 끝까지 해낸 게 대단해요 🌱";
+  $("score-sub").textContent = msg;
+  doneMap[curSec.id] = { score: correctCount, total: totalQ }; saveStore();
+
+  var expBox = $("explanations"); expBox.innerHTML = "";
+  answersLog.forEach(function(log){
+    var d = document.createElement("div");
+    d.className = "exp" + (log.ok ? "" : " wrong");
+    var head = log.ok ? ("Q" + log.no + ". 정답! ⭕")
+      : ("Q" + log.no + ". 다시 보기 — 내 답: " + log.chosen + " → 정답: " + log.answer);
+    d.innerHTML = '<span class="hd">' + head + '</span>' + log.exp;
+    expBox.appendChild(d);
+  });
+
+  quietSubmit({
+    quizId: curSec.quizId,
+    quizTitle: "한승주 기본개념 확인 8/21 — " + curSec.title,
+    student: studentName,
+    score: correctCount,
+    total: totalQ,
+    wrong: wrongNumbers,
+    durationSec: Math.round((Date.now()-startTime)/1000),
+    detail: answersLog.map(function(l){ return { no:l.no, ok:l.ok, chosen:l.chosen, answer:l.answer }; })
+  });
+  window.scrollTo(0,0);
+}
+
+$("back-btn").addEventListener("click", function(){ showMenu(); window.scrollTo(0,0); });
+
+$("kakao-btn").addEventListener("click", function(){
+  var msg = "[영핏 기본개념 확인 — 수동태 · 최상급 · 독해]\n학생: " + studentName +
+            "\n영역: " + curSec.title +
+            "\n점수: " + correctCount + " / " + qNo +
+            "\n틀린 문항: " + (wrongNumbers.length ? wrongNumbers.join(", ") : "없음") +
+            "\n풀이 시간: " + Math.round((Date.now()-startTime)/60000) + "분";
+  navigator.clipboard.writeText(msg).then(function(){
+    $("kakao-btn").textContent = "복사 완료! 카톡에 붙여넣기 하세요 ✓";
+  }).catch(function(){
+    prompt("아래 내용을 길게 눌러 복사하세요", msg);
+  });
+});
+
+/* 이어하기 */
+(function(){
+  if (loadStore()){
+    hide("start-card");
+    showMenu();
+  }
+})();
+</script>
+</body>
+</html>
